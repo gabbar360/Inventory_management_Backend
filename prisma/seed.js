@@ -33,10 +33,11 @@ async function main() {
   console.log('Roles created/updated.');
 
   // 2. Create Default User and link to Super Admin
-  const hashedPassword = await bcrypt.hash('Pass@1234', 10);
+  const hashedPassword = await bcrypt.hash('Vegnar@123', 10);
   const adminUser = await prisma.user.upsert({
     where: { email: 'inventory@vegnar.com' },
     update: {
+      password: hashedPassword,
       roleId: superAdminRole.id
     },
     create: {
@@ -53,124 +54,124 @@ async function main() {
   const permissionsList = [
     // Dashboard
     { slug: 'dashboard.read', name: 'View Dashboard', module: 'dashboard', action: 'read' },
-    
+
     // Leads
     { slug: 'leads.create', name: 'Create Leads', module: 'leads', action: 'create' },
     { slug: 'leads.read', name: 'View Leads', module: 'leads', action: 'read' },
     { slug: 'leads.update', name: 'Update Leads', module: 'leads', action: 'update' },
     { slug: 'leads.delete', name: 'Delete Leads', module: 'leads', action: 'delete' },
-    
+
     // Website Quotes
     { slug: 'website-quotes.read', name: 'View Website Quotes', module: 'website-quotes', action: 'read' },
     { slug: 'website-quotes.update', name: 'Update Website Quotes', module: 'website-quotes', action: 'update' },
-    
+
     // Categories
     { slug: 'categories.create', name: 'Create Categories', module: 'categories', action: 'create' },
     { slug: 'categories.read', name: 'View Categories', module: 'categories', action: 'read' },
     { slug: 'categories.update', name: 'Update Categories', module: 'categories', action: 'update' },
     { slug: 'categories.delete', name: 'Delete Categories', module: 'categories', action: 'delete' },
-    
+
     // Products
     { slug: 'products.create', name: 'Create Products', module: 'products', action: 'create' },
     { slug: 'products.read', name: 'View Products', module: 'products', action: 'read' },
     { slug: 'products.update', name: 'Update Products', module: 'products', action: 'update' },
     { slug: 'products.delete', name: 'Delete Products', module: 'products', action: 'delete' },
-    
+
     // Vendors
     { slug: 'vendors.create', name: 'Create Vendors', module: 'vendors', action: 'create' },
     { slug: 'vendors.read', name: 'View Vendors', module: 'vendors', action: 'read' },
     { slug: 'vendors.update', name: 'Update Vendors', module: 'vendors', action: 'update' },
     { slug: 'vendors.delete', name: 'Delete Vendors', module: 'vendors', action: 'delete' },
-    
+
     // Purchase Orders
     { slug: 'purchase-orders.create', name: 'Create Purchase Orders', module: 'purchase-orders', action: 'create' },
     { slug: 'purchase-orders.read', name: 'View Purchase Orders', module: 'purchase-orders', action: 'read' },
     { slug: 'purchase-orders.update', name: 'Update Purchase Orders', module: 'purchase-orders', action: 'update' },
     { slug: 'purchase-orders.delete', name: 'Delete Purchase Orders', module: 'purchase-orders', action: 'delete' },
-    
+
     // Inward Invoices
     { slug: 'inward.create', name: 'Create Inwards', module: 'inward', action: 'create' },
     { slug: 'inward.read', name: 'View Inwards', module: 'inward', action: 'read' },
     { slug: 'inward.update', name: 'Update Inwards', module: 'inward', action: 'update' },
     { slug: 'inward.delete', name: 'Delete Inwards', module: 'inward', action: 'delete' },
-    
+
     // Payments Made
     { slug: 'payments-made.create', name: 'Create Payments Made', module: 'payments-made', action: 'create' },
     { slug: 'payments-made.read', name: 'View Payments Made', module: 'payments-made', action: 'read' },
     { slug: 'payments-made.update', name: 'Edit Payments Made', module: 'payments-made', action: 'update' },
     { slug: 'payments-made.delete', name: 'Delete Payments Made', module: 'payments-made', action: 'delete' },
-    
+
     // Customers
     { slug: 'customers.create', name: 'Create Customers', module: 'customers', action: 'create' },
     { slug: 'customers.read', name: 'View Customers', module: 'customers', action: 'read' },
     { slug: 'customers.update', name: 'Update Customers', module: 'customers', action: 'update' },
     { slug: 'customers.delete', name: 'Delete Customers', module: 'customers', action: 'delete' },
-    
+
     // Quotes
     { slug: 'quotes.create', name: 'Create Quotes', module: 'quotes', action: 'create' },
     { slug: 'quotes.read', name: 'View Quotes', module: 'quotes', action: 'read' },
     { slug: 'quotes.update', name: 'Update Quotes', module: 'quotes', action: 'update' },
     { slug: 'quotes.delete', name: 'Delete Quotes', module: 'quotes', action: 'delete' },
-    
+
     // Sales Orders
     { slug: 'sales-orders.create', name: 'Create Sales Orders', module: 'sales-orders', action: 'create' },
     { slug: 'sales-orders.read', name: 'View Sales Orders', module: 'sales-orders', action: 'read' },
     { slug: 'sales-orders.update', name: 'Update Sales Orders', module: 'sales-orders', action: 'update' },
     { slug: 'sales-orders.delete', name: 'Delete Sales Orders', module: 'sales-orders', action: 'delete' },
-    
+
     // Order Dispatches
     { slug: 'order-dispatches.create', name: 'Create Dispatches', module: 'order-dispatches', action: 'create' },
     { slug: 'order-dispatches.read', name: 'View Dispatches', module: 'order-dispatches', action: 'read' },
     { slug: 'order-dispatches.update', name: 'Update Dispatches', module: 'order-dispatches', action: 'update' },
     { slug: 'order-dispatches.delete', name: 'Delete Dispatches', module: 'order-dispatches', action: 'delete' },
-    
+
     // Outward
     { slug: 'outward.create', name: 'Create Outwards', module: 'outward', action: 'create' },
     { slug: 'outward.read', name: 'View Outwards', module: 'outward', action: 'read' },
     { slug: 'outward.update', name: 'Update Outwards', module: 'outward', action: 'update' },
     { slug: 'outward.delete', name: 'Delete Outwards', module: 'outward', action: 'delete' },
-    
+
     // Payments Received
     { slug: 'payments-received.create', name: 'Create Payments Received', module: 'payments-received', action: 'create' },
     { slug: 'payments-received.read', name: 'View Payments Received', module: 'payments-received', action: 'read' },
     { slug: 'payments-received.update', name: 'Edit Payments Received', module: 'payments-received', action: 'update' },
     { slug: 'payments-received.delete', name: 'Delete Payments Received', module: 'payments-received', action: 'delete' },
-    
+
     // Vendor Ledger
     { slug: 'vendor-ledger.read', name: 'View Vendor Ledger', module: 'vendor-ledger', action: 'read' },
-    
+
     // Customer Ledger
     { slug: 'customer-ledger.read', name: 'View Customer Ledger', module: 'customer-ledger', action: 'read' },
-    
-    
-    
+
+
+
     // Warehouse Locations
     { slug: 'locations.create', name: 'Create Locations', module: 'locations', action: 'create' },
     { slug: 'locations.read', name: 'View Locations', module: 'locations', action: 'read' },
     { slug: 'locations.update', name: 'Update Locations', module: 'locations', action: 'update' },
     { slug: 'locations.delete', name: 'Delete Locations', module: 'locations', action: 'delete' },
-    
+
     // Inventory
     { slug: 'inventory.read', name: 'View Inventory', module: 'inventory', action: 'read' },
-    
+
     // Samples
     { slug: 'samples.create', name: 'Create Samples', module: 'samples', action: 'create' },
     { slug: 'samples.read', name: 'View Samples', module: 'samples', action: 'read' },
     { slug: 'samples.update', name: 'Update Samples', module: 'samples', action: 'update' },
     { slug: 'samples.delete', name: 'Delete Samples', module: 'samples', action: 'delete' },
-    
+
     // Profit & Loss
     { slug: 'profit-loss.read', name: 'View Profit & Loss Reports', module: 'profit-loss', action: 'read' },
-    
+
     // Settings / Configuration
     { slug: 'settings.update', name: 'Manage Settings', module: 'settings', action: 'update' },
-    
+
     // System Roles & Users management
     { slug: 'roles.create', name: 'Create Roles', module: 'roles', action: 'create' },
     { slug: 'roles.read', name: 'View Roles', module: 'roles', action: 'read' },
     { slug: 'roles.update', name: 'Update Roles', module: 'roles', action: 'update' },
     { slug: 'roles.delete', name: 'Delete Roles', module: 'roles', action: 'delete' },
-    
+
     { slug: 'users.create', name: 'Create Users', module: 'users', action: 'create' },
     { slug: 'users.read', name: 'View Users', module: 'users', action: 'read' },
     { slug: 'users.update', name: 'Update Users', module: 'users', action: 'update' },
@@ -225,7 +226,7 @@ async function main() {
 
   // 4. Assign full permissions to Staff role (except roles and user management for safety)
   const staffPermissions = permissionsList.filter(p => !p.slug.startsWith('roles.') && !p.slug.startsWith('users.'));
-  
+
   await prisma.rolePermission.deleteMany({ where: { roleId: staffRole.id } });
   await prisma.rolePermission.createMany({
     data: staffPermissions.map(p => ({
